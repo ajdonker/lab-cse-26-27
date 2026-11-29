@@ -320,7 +320,7 @@ aws emr terminate-clusters --cluster-ids <cluster_id>
 - Wait for the application to finish (you should see "final status: SUCCEEDED" in the last Application report); check it in the UI or via this command:
     ```bash
     aws emr describe-step --cluster-id j-07496883950XH4RN7PW9 \
-        --step-id s-10019333G6284CB4ZQQD \
+        --step-id s-08873132A0T05X69VUIG \
         --query 'Step.Status'
     ```
 - Check out the results in the "output" folder in your S3 bucket (via CLI or GUI).
@@ -342,3 +342,7 @@ aws emr terminate-clusters --cluster-ids <cluster_id>
         ```
 - Check out the job execution plans in the History Server (via GUI). 
   - From the *Console home* of the Virtual Lab, select the EMR service, click on the last-created cluster and click on the link to the "Spark History Server". Here, you can download the event log: you can put it in the local history server to see it locally, and it is a file that you need to deliver for the project.
+
+  aws emr describe-step \
+    --cluster-id j-07496883950XH4RN7PW9 \
+    --step-id s-001940333UWX02YWYLQA 
