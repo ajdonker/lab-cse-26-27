@@ -1,7 +1,7 @@
 package utils
 
 import org.apache.spark.SparkContext
-import org.apache.hadoop.fs.Path
+import org.apache.hadoop.fs.{Path, FileStatus}
 import software.amazon.awssdk.auth.credentials.{AwsSessionCredentials, ProfileCredentialsProvider}
 import software.amazon.awssdk.profiles.ProfileFile
 
@@ -42,7 +42,22 @@ object Commons {
       }
     }
   }
+  def resolveGlobPaths(sc: SparkContext, path: String): Array[String] = {
 
+    val inputPath = new Path(path)
+
+    val fs = inputPath.getFileSystem(sc.hadoopConfiguration)
+
+    val paths = Option(fs.globStatus(inputPath))
+        .getOrElse(Array.empty[FileStatus])
+        .filter(_.isFile)
+        .map(_.getPath.toString)
+        .sorted
+
+    require(paths.nonEmpty, s"No files found for: $path")
+
+    paths
+}
   def getDatasetPath(deploymentMode: String, localPath: String, remotePath: String): String = {
     if(deploymentMode == "local"){
       val absolutePath = Paths.get(localPath.stripPrefix("/")).toAbsolutePath.normalize()
