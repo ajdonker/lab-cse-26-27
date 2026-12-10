@@ -38,6 +38,7 @@ object Main {
             toInt("team_number").as("teamNumber"),
             toInt("hero_id").as("heroId"),
             toInt("patch"),
+            toInt("lane_role").as("laneRole"),
             toLong("kills"),
             toLong("deaths"),
             toLong("assists"),
@@ -141,6 +142,25 @@ object Main {
             println(s"Sample seed: $sampleSeed")
             println(s"Sampled player records: $count")
             println(s"Partitions: ${sampledPlayers.getNumPartitions}")
+
+            // check for matches with <10 
+            val incompleteMatches = sampledPlayers
+                .map(p => (p.matchId, 1))
+                .reduceByKey(_ + _)
+                .filter { case (_, count) => count != 10 }
+                .count()
+
+            println(s"Incomplete matches: $incompleteMatches")
+
+        }
+        else if(job == "3") {
+            // job defined in PlayerContributionJob.scala
+            val players = loadPlayerRecords(spark, resolvedPath)
+            val sampledPlayers = samplePlayerRecords(players,
+            sampleFraction,
+            sampleSeed)
+
+            PlayerContributionJob.run(sampledPlayers)
         }
         else {
             println("Wrong job number")

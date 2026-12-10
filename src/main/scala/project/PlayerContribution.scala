@@ -7,6 +7,7 @@ case class PlayerRecord (
     accountId: Option[Long],
     heroId: Int, 
     patch: Int, 
+    laneRole: Option[Int],
     kills: Long, 
     deaths: Long, 
     assists: Long, 
@@ -16,7 +17,7 @@ case class PlayerRecord (
     totalGold: Long, 
     totalXp: Long, 
     win: Int
-)
+) // its values will be mapped into 
 case class TeamTotals (
     playerCount: Long, // should always = 5
     kills: Long,
@@ -34,8 +35,9 @@ case class PlayerContribution( // player accountId's share of TeamTotals in a pa
     teamNumber: Int,
     heroId: Int,
     patch: Int,
+    laneRole: Option[Int],
     killShare: Option[Double],
-    deathShare: Option[Double],  // options to guard from = 0 
+    deathShare: Option[Double],  // options to guard from = 0 and division with 0 
     assistShare: Option[Double],
     heroDamageShare: Option[Double],
     towerDamageShare: Option[Double],
@@ -60,3 +62,13 @@ case class ContributionAggregate(
     gold: MetricAggregate,
     xp: MetricAggregate
 )
+case class PlayerRanking(
+    accountId: Long,
+    patch: Int,
+    laneRole: Int,
+    matchCount: Long,
+    winRate: Double,
+    contributionScore: Double
+)
+// final aggregation of player contributions per accountId and patch sorted on their ContributionScore 
+// heuristic metric based on ContributionAggregate values
