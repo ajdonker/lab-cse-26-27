@@ -6,8 +6,41 @@ import org.apache.spark.sql.SaveMode
 import org.apache.spark.sql.functions._
 import org.apache.spark.{HashPartitioner, SparkConf}
 import org.apache.spark.rdd.RDD
+import org.apache.spark.storage.StorageLevel
+import org.apache.spark.sql.{SaveMode, Encoders}
 
 object Main {
+    def benchmarkPlayerContribution(spark: SparkSession, players: => RDD[PlayerRecord], mode: String
+    ): Unit = {
+
+        val sc = spark.sparkContext
+
+        sc.setJobGroup(
+            "benchmark",
+            s"Player contribution benchmark: $mode"
+        )
+
+        val startTime = System.nanoTime()
+    
+        val inputPlayers = players
+
+        val results = PlayerContributionJob.run(inputPlayers)
+
+        val endTime = System.nanoTime()
+
+        sc.clearJobGroup()
+
+        val elapsed = (endTime - startTime) / 1e9
+
+        println(s"\nApplication ID: ${sc.applicationId}")
+        println(s"Benchmark mode: $mode")
+        println(s"Sample fraction: $sampleFraction")
+        println(s"Sample seed: $sampleSeed")
+        println(s"Input partitions: ${inputPlayers.getNumPartitions}")
+        println(s"Execution time: $elapsed seconds")
+
+        PlayerContributionJob.printResults(results)
+    }
     def toLong(column: String) =
         col(column).cast("decimal(38,10)").cast("long")
 
@@ -73,6 +106,14 @@ object Main {
             normalizedHash < fraction
         }
     }
+    def loadSample(spark: SparkSession, path: String): RDD[PlayerRecord] = {
+        import spark.implicits._
+
+        spark.read
+            .parquet(path)
+            .as[PlayerRecord]
+            .rdd
+    }
     val path_to_datasets = "/datasets/project/"
     // i want to combine all 2026 data, take sample from that 
     val path_2026 = path_to_datasets + "2026*"
@@ -82,6 +123,9 @@ object Main {
     val sampleFraction = 0.10 
 
     val sampleSeed = 42
+
+    val samplePath = path_to_datasets +
+        s"samples/players_2026_seed${sampleSeed}_frac${sampleFraction}.parquet"
 
     def main(args: Array[String]): Unit = {
         val sparkConf = new SparkConf() 
@@ -115,6 +159,9 @@ object Main {
 
         println(s"Resolved path: $resolvedPath")
 
+        println(s"Application ID: ${spark.sparkContext.applicationId}")
+        // need to check it to match in collect_metrics.py
+
         if(job=="1") {
             val rddPlayerRecords = loadPlayerRecords(spark, resolvedPath)
             val count = rddPlayerRecords.count()
@@ -132,35 +179,111 @@ object Main {
             }")
         }
         else if(job == "2") {
-            val rddPlayerRecords = loadPlayerRecords(spark, resolvedPath)
+            val players = loadPlayerRecords(spark, resolvedPath)
 
-            val sampledPlayers = samplePlayerRecords(rddPlayerRecords, sampleFraction, sampleSeed)
+            val sampledPlayers = samplePlayerRecords(
+                players,
+                sampleFraction,
+                sampleSeed
+            )
 
-            val count = sampledPlayers.count()
+            val resolvedSamplePath = Commons.getDatasetPath(
+                deploymentMode,
+                samplePath
+            )
+
+            val sampledDS = spark.createDataset(sampledPlayers)(
+                Encoders.product[PlayerRecord]
+            )
+
+            sampledDS.write
+                .mode(SaveMode.ErrorIfExists)
+                .parquet(resolvedSamplePath)
+
+            println(s"Sample saved to: $resolvedSamplePath")
+
+            val savedCount = spark.read
+                .parquet(resolvedSamplePath)
+                .count()
 
             println(s"Sample fraction: $sampleFraction")
             println(s"Sample seed: $sampleSeed")
-            println(s"Sampled player records: $count")
-            println(s"Partitions: ${sampledPlayers.getNumPartitions}")
-
-            // check for matches with <10 
-            val incompleteMatches = sampledPlayers
-                .map(p => (p.matchId, 1))
-                .reduceByKey(_ + _)
-                .filter { case (_, count) => count != 10 }
-                .count()
-
-            println(s"Incomplete matches: $incompleteMatches")
-
+            println(s"Saved player records: $savedCount")
         }
-        else if(job == "3") {
-            // job defined in PlayerContributionJob.scala
-            val players = loadPlayerRecords(spark, resolvedPath)
-            val sampledPlayers = samplePlayerRecords(players,
-            sampleFraction,
-            sampleSeed)
+        else if (job == "3") {
 
-            PlayerContributionJob.run(sampledPlayers)
+            val mode =
+                if (args.length >= 3) args(2)
+                else "csv"
+
+            val resolvedSamplePath = Commons.getDatasetPath(
+                deploymentMode,
+                samplePath
+            )
+
+            if (mode == "csv") {
+
+                benchmarkPlayerContribution(
+                    spark,
+                    samplePlayerRecords(
+                        loadPlayerRecords(spark, resolvedPath),
+                        sampleFraction,
+                        sampleSeed
+                    ),
+                    mode
+                )
+
+            }
+
+            else if (mode == "parquet") {
+
+                benchmarkPlayerContribution(
+                    spark,
+                    loadSample(spark, resolvedSamplePath),
+                    mode
+                )
+
+            }
+
+            else if (mode == "cached") {
+
+                spark.sparkContext.setJobGroup(
+                    "preparation",
+                    "Load and materialize benchmark input"
+                )
+
+                val preparationStart = System.nanoTime()
+
+                val players = loadSample(
+                    spark,
+                    resolvedSamplePath
+                ).persist(StorageLevel.MEMORY_AND_DISK)
+
+                val count = players.count()
+
+                val preparationTime =
+                    (System.nanoTime() - preparationStart) / 1e9
+
+                spark.sparkContext.clearJobGroup()
+
+                println(s"Materialized player records: $count")
+                println(s"Preparation time: $preparationTime seconds")
+
+                try {
+                    benchmarkPlayerContribution(
+                        spark,
+                        players,
+                        mode
+                    )
+                } finally {
+                    players.unpersist()
+                }
+
+            }
+
+            else {
+                println("Unknown input mode. Use csv, parquet or cached.")
+            }
         }
         else {
             println("Wrong job number")

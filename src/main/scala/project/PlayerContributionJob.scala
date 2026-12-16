@@ -3,6 +3,28 @@ package project
 import org.apache.spark.rdd.RDD
 
 object PlayerContributionJob {
+    def printResults(results: Array[((Int, Int), Vector[PlayerRanking])]): Unit = {
+
+        results.sortBy(_._1).foreach(x => {
+
+            val patch = x._1._1
+            val role = x._1._2
+            val rankings = x._2
+
+            println(s"\nPatch: $patch, Lane role: $role")
+
+            rankings.zipWithIndex.foreach {
+                case (p, index) =>
+                    println(
+                        f"${index + 1}%d. " +
+                        f"Player ${p.accountId}%d | " +
+                        f"Matches: ${p.matchCount}%d | " +
+                        f"Win rate: ${p.winRate * 100}%.2f%% | " +
+                        f"PCS: ${p.contributionScore}%.4f"
+                    )
+            }
+        })
+    }
     def share(individual: Long, total: Long): Option[Double] = {
         if(total == 0) None 
         else Some(individual.toDouble / total)
@@ -57,8 +79,7 @@ object PlayerContributionJob {
         5.0 * weightedSum / totalWeight
     }
 
-    def run(players: RDD[PlayerRecord]): Unit = {
-        val startTime = System.nanoTime()
+    def run(players: RDD[PlayerRecord]): Array[((Int, Int), Vector[PlayerRanking])] = {
 
         val keyedPlayers = players.map { p => 
             ((p.matchId,p.teamNumber),p)    
@@ -178,31 +199,10 @@ object PlayerContributionJob {
                 ps.toVector.sorted(rankingOrder).take(10)
         )
 
-            val results = topPlayers.collect()
+        val results = topPlayers.collect()
 
-            println(topPlayers.toDebugString)
-            
-            val endTime = System.nanoTime()
+        return results
 
-            println(s"Execution time: ${(endTime - startTime) / 1e9} seconds")
-
-            results.sortBy(_._1).foreach(x => {
-            val patch = x._1._1
-            val role = x._1._2
-            val rankings = x._2
-
-            println(s"\nPatch: $patch, Lane role: $role")
-
-            rankings.zipWithIndex.foreach {
-                case (p, index) =>
-                    println(
-                        f"${index + 1}%d. " +
-                        f"Player ${p.accountId}%d | " +
-                        f"Matches: ${p.matchCount}%d | " +
-                        f"Win rate: ${p.winRate * 100}%.2f%% | " +
-                        f"PCS: ${p.contributionScore}%.4f"
-                    )
-            }
-        })
+        // 7.35s baseline on sample
     }
 }
