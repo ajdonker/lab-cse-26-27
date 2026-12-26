@@ -16,7 +16,11 @@ case class PlayerRecord (
     heroHealing: Long, 
     totalGold: Long, 
     totalXp: Long, 
-    win: Int
+    win: Int,
+    observerWards: Option[Double] = None,
+    sentryWards: Option[Double] = None,
+    campsStacked: Option[Double] = None,
+    stuns: Option[Double] = None
 ) // its values will be mapped into 
 case class TeamTotals (
     playerCount: Long, // should always = 5

@@ -10,7 +10,9 @@ RUN=${5:-1}
 
 mkdir -p benchmarks/logs
 
-LOG="benchmarks/logs/${VARIANT}_${MODE}_${RUN}.log"
+TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+
+LOG="benchmarks/logs/${VARIANT}_${MODE}_${RUN}_${TIMESTAMP}.log"
 
 echo "Deployment: $DEPLOYMENT"
 echo "Job: $JOB"

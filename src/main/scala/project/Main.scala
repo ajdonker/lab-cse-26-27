@@ -24,7 +24,7 @@ object Main {
     
         val inputPlayers = players
 
-        val results = PlayerContributionJob.run(inputPlayers)
+        val results = RoleAwarePlayerContributionJob.run(inputPlayers, validate = true)
 
         val endTime = System.nanoTime()
 
@@ -39,7 +39,7 @@ object Main {
         println(s"Input partitions: ${inputPlayers.getNumPartitions}")
         println(s"Execution time: $elapsed seconds")
 
-        PlayerContributionJob.printResults(results)
+        RoleAwarePlayerContributionJob.printResults(results)
     }
     def toLong(column: String) =
         col(column).cast("decimal(38,10)").cast("long")
@@ -80,7 +80,11 @@ object Main {
             toLong("hero_healing").as("heroHealing"),
             toLong("total_gold").as("totalGold"),
             toLong("total_xp").as("totalXp"),
-            toInt("win")
+            toInt("win"),
+            expr("try_cast(obs_placed as double)").as("observerWards"),
+            expr("try_cast(sen_placed as double)").as("sentryWards"),
+            expr("try_cast(camps_stacked as double)").as("campsStacked"),
+            expr("try_cast(stuns as double)").as("stuns")
         ).as[PlayerRecord].rdd
 
         rddPlayerRecords
@@ -120,12 +124,12 @@ object Main {
     // then main dataset should be 2025/2026 players.csv + joins on the other data 
     val path_players_2026 = path_2026 + "/players.csv"
     
-    val sampleFraction = 0.10 
+    val sampleFraction = 1.0  // set to 1.0 to try out on entire dataset for 2026  
 
     val sampleSeed = 42
 
     val samplePath = path_to_datasets +
-        s"samples/players_2026_seed${sampleSeed}_frac${sampleFraction}.parquet"
+        s"samples/players_2026_seed${sampleSeed}_frac${sampleFraction}_v2.parquet"
 
     def main(args: Array[String]): Unit = {
         val sparkConf = new SparkConf() 
@@ -215,7 +219,11 @@ object Main {
             val mode =
                 if (args.length >= 3) args(2)
                 else "csv"
-
+            
+            val variant =
+                if (args.length >= 4) args(3)
+                else "baseline"
+                
             val resolvedSamplePath = Commons.getDatasetPath(
                 deploymentMode,
                 samplePath
