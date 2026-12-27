@@ -10,8 +10,8 @@ import org.apache.spark.storage.StorageLevel
 import org.apache.spark.sql.{SaveMode, Encoders}
 
 object Main {
-    def benchmarkPlayerContribution(spark: SparkSession, players: => RDD[PlayerRecord], mode: String
-    ): Unit = {
+    def benchmarkPlayerContribution(spark: SparkSession, players: => RDD[PlayerRecord],
+    mode: String, variant: String = "baseline"): Unit = {
 
         val sc = spark.sparkContext
 
@@ -24,7 +24,13 @@ object Main {
     
         val inputPlayers = players
 
-        val results = RoleAwarePlayerContributionJob.run(inputPlayers, validate = true)
+        val results = RoleAwarePlayerContributionJob.run(
+            inputPlayers,
+            validate = false,
+            variant = variant
+        )
+        
+        println(s"Algorithm variant: $variant")
 
         val endTime = System.nanoTime()
 
@@ -223,7 +229,7 @@ object Main {
             val variant =
                 if (args.length >= 4) args(3)
                 else "baseline"
-                
+
             val resolvedSamplePath = Commons.getDatasetPath(
                 deploymentMode,
                 samplePath
@@ -238,7 +244,8 @@ object Main {
                         sampleFraction,
                         sampleSeed
                     ),
-                    mode
+                    mode,
+                    variant
                 )
 
             }
@@ -248,7 +255,8 @@ object Main {
                 benchmarkPlayerContribution(
                     spark,
                     loadSample(spark, resolvedSamplePath),
-                    mode
+                    mode,
+                    variant
                 )
 
             }
@@ -281,7 +289,8 @@ object Main {
                     benchmarkPlayerContribution(
                         spark,
                         players,
-                        mode
+                        mode,
+                        variant
                     )
                 } finally {
                     players.unpersist()

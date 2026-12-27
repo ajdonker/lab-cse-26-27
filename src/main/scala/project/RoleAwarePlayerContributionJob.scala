@@ -1,5 +1,7 @@
 package project
 
+import org.apache.spark.storage.StorageLevel
+import org.apache.spark.HashPartitioner
 import org.apache.spark.rdd.RDD
 
 object RoleAwarePlayerContributionJob {
@@ -245,35 +247,74 @@ object RoleAwarePlayerContributionJob {
 
     def run(
         players: RDD[PlayerRecord],
-        validate: Boolean = false
+        validate: Boolean = false,
+        variant: String = "baseline"
     ): Array[((Int, Int), Vector[RoleRanking])] = {
 
         // STEP 1: Key players by team
 
-        val keyedPlayers = players.map(p =>
+        
+        val rawKeyedPlayers = players.map(p =>
             ((p.matchId, p.teamNumber), p)
         )
+        // OPT 2: reuse partitioner
+        
+        val partitioner = new HashPartitioner(
+            players.getNumPartitions
+        )
 
+        val keyedPlayers =
+            if (variant == "partitioned")
+                rawKeyedPlayers.partitionBy(partitioner)
+            else
+                rawKeyedPlayers
 
-        // STEP 2: Calculate team totals
+        // OPT 1: PERSIST keyed players rdd 
+        if (variant == "persistence") {
+            keyedPlayers.persist(StorageLevel.MEMORY_AND_DISK)
+        }
+        try {
+            // STEP 2: Calculate team totals
 
-        val teamTotals = keyedPlayers
-            .mapValues(p => toTeamTotals(p))
-            .reduceByKey((a, b) => mergeTeamTotals(a, b))
-            .filter(x => x._2.playerCount == 5)
+        val partialTeamTotals = keyedPlayers.mapValues(p => toTeamTotals(p))
 
-
+        val teamTotals = (
+            if (variant == "partitioned") {
+                partialTeamTotals.reduceByKey(
+                    partitioner, 
+                    (a, b) => mergeTeamTotals(a, b)
+                )
+            } else {
+                partialTeamTotals.reduceByKey(
+                    (a, b) => mergeTeamTotals(a, b)
+                )
+            }
+        ).filter(x => x._2.playerCount == 5)
+        
         // STEP 3: Join players with their team totals
 
-        val joinedPlayers = keyedPlayers.join(teamTotals)
+        val joinedPlayers = 
+            if (variant == "partitioned")
+                keyedPlayers.join(teamTotals, partitioner)
+            else    
+                keyedPlayers.join(teamTotals)
 
 
         // STEP 4: Estimate positions within each team
 
-        val classifiedTeams = joinedPlayers
-            .groupByKey()
+        val groupedTeams = 
+            if (variant == "partitioned")
+                joinedPlayers.groupByKey(partitioner)
+            else 
+                joinedPlayers.groupByKey()
+
+        val classifiedTeams = groupedTeams
             .mapValues(rows => estimatePositions(rows.toVector))
 
+        println(s"Players: ${keyedPlayers.partitioner}")
+        println(s"Team totals: ${teamTotals.partitioner}")
+        println(s"Joined players: ${joinedPlayers.partitioner}")
+        println(s"Grouped teams: ${groupedTeams.partitioner}")
 
         // Optional validation
 
@@ -366,9 +407,15 @@ object RoleAwarePlayerContributionJob {
 
 
         // Uncomment when inspecting the execution plan
-        // println(topPlayers.toDebugString)
+        println(topPlayers.toDebugString)
 
         topPlayers.collect()
+        }
+        finally {
+            if(variant == "persistence") {
+                keyedPlayers.unpersist()
+            }
+        }
     }
     def printResults(results: Array[((Int, Int), Vector[RoleRanking])]): Unit = {
 

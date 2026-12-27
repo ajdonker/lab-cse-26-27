@@ -7,6 +7,7 @@ JOB=${2:-3}
 MODE=${3:-csv}
 VARIANT=${4:-job${JOB}_baseline}
 RUN=${5:-1}
+ALGORITHM=${6:-baseline}
 
 mkdir -p benchmarks/logs
 
@@ -24,5 +25,5 @@ echo "Log: $LOG"
 spark-submit \
     --class project.Main \
     ./build/libs/BigDataLab.jar \
-    "$DEPLOYMENT" "$JOB" "$MODE" \
+    "$DEPLOYMENT" "$JOB" "$MODE" "$ALGORITHM" \
     2>&1 | tee "$LOG"
