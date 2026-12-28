@@ -1,5 +1,6 @@
 package project
 
+import org.apache.spark.broadcast.Broadcast
 import org.apache.spark.storage.StorageLevel
 import org.apache.spark.HashPartitioner
 import org.apache.spark.rdd.RDD
@@ -123,6 +124,22 @@ object RoleAwarePlayerContributionJob {
             p.totalXp.toDouble / totals.xp
 
         0.7 * goldShare + 0.3 * xpShare
+    }
+    def classifyTeam(players: Iterable[PlayerRecord]): Vector[PositionedPlayer] = {
+
+        val team = players.toVector
+
+        if (team.size != 5) {
+            return Vector.empty
+        }
+
+        val totals = team
+            .map(p => toTeamTotals(p))
+            .reduce((a, b) => mergeTeamTotals(a, b))
+
+        val rows = team.map(p => (p, totals))
+
+        estimatePositions(rows)
     }
 
     def estimatePositions(rows: Vector[(PlayerRecord, RoleTeamTotals)]): Vector[PositionedPlayer] = {
@@ -250,7 +267,11 @@ object RoleAwarePlayerContributionJob {
         validate: Boolean = false,
         variant: String = "baseline"
     ): Array[((Int, Int), Vector[RoleRanking])] = {
-
+        require(
+            Set(
+            "baseline", "persistence", "partitioned", "broadcast", "no_self_join",
+            "topk", "combined").contains(variant),s"Unknown optimization variant: $variant")
+            
         // STEP 1: Key players by team
 
         
@@ -273,48 +294,87 @@ object RoleAwarePlayerContributionJob {
         if (variant == "persistence") {
             keyedPlayers.persist(StorageLevel.MEMORY_AND_DISK)
         }
+
+        // OPT 3: broadcast small rdd 
+        var broadcastHandle:
+            Option[Broadcast[
+                scala.collection.Map[(Long, Int), RoleTeamTotals]
+            ]] = None
         try {
             // STEP 2: Calculate team totals
+        val classifiedTeams = 
+            if (variant == "no_self_join" || variant == "combined") {
 
-        val partialTeamTotals = keyedPlayers.mapValues(p => toTeamTotals(p))
+                keyedPlayers
+                    .groupByKey()
+                    .filter(x => x._2.size == 5)
+                    .mapValues(ps => classifyTeam(ps))
 
-        val teamTotals = (
-            if (variant == "partitioned") {
-                partialTeamTotals.reduceByKey(
-                    partitioner, 
-                    (a, b) => mergeTeamTotals(a, b)
-                )
             } else {
-                partialTeamTotals.reduceByKey(
-                    (a, b) => mergeTeamTotals(a, b)
+
+                val partialTotals = keyedPlayers.mapValues(p =>
+                    toTeamTotals(p)
+                )
+
+                val teamTotals = (
+                    if (variant == "partitioned") {
+
+                        partialTotals.reduceByKey(
+                            partitioner,
+                            (a, b) => mergeTeamTotals(a, b)
+                        )
+
+                    } else {
+
+                        partialTotals.reduceByKey(
+                            (a, b) => mergeTeamTotals(a, b)
+                        )
+
+                    }
+                ).filter(x => x._2.playerCount == 5)
+
+                val joinedPlayers =
+
+                    if (variant == "partitioned") {
+
+                        keyedPlayers.join(teamTotals, partitioner)
+
+                    } else if (variant == "broadcast") {
+
+                        val totalsMap = teamTotals.collectAsMap()
+
+                        val broadcastTotals =
+                            players.sparkContext.broadcast(totalsMap)
+
+                        broadcastHandle = Some(broadcastTotals)
+
+                        keyedPlayers.flatMap(x =>
+                            broadcastTotals.value.get(x._1).map(t =>
+                                (x._1, (x._2, t))
+                            )
+                        )
+
+                    } else {
+
+                        keyedPlayers.join(teamTotals)
+
+                    }
+
+                val groupedTeams =
+                    if (variant == "partitioned")
+                        joinedPlayers.groupByKey(partitioner)
+                    else
+                        joinedPlayers.groupByKey()
+
+                groupedTeams.mapValues(rows =>
+                    estimatePositions(rows.toVector)
                 )
             }
-        ).filter(x => x._2.playerCount == 5)
-        
-        // STEP 3: Join players with their team totals
 
-        val joinedPlayers = 
-            if (variant == "partitioned")
-                keyedPlayers.join(teamTotals, partitioner)
-            else    
-                keyedPlayers.join(teamTotals)
-
-
-        // STEP 4: Estimate positions within each team
-
-        val groupedTeams = 
-            if (variant == "partitioned")
-                joinedPlayers.groupByKey(partitioner)
-            else 
-                joinedPlayers.groupByKey()
-
-        val classifiedTeams = groupedTeams
-            .mapValues(rows => estimatePositions(rows.toVector))
-
-        println(s"Players: ${keyedPlayers.partitioner}")
-        println(s"Team totals: ${teamTotals.partitioner}")
-        println(s"Joined players: ${joinedPlayers.partitioner}")
-        println(s"Grouped teams: ${groupedTeams.partitioner}")
+        if (validate) {
+            println(s"Players: ${keyedPlayers.partitioner}")
+            println(s"Classified teams: ${classifiedTeams.partitioner}")
+        }
 
         // Optional validation
 
@@ -398,23 +458,44 @@ object RoleAwarePlayerContributionJob {
 
         // STEP 8: Top 10 players per patch and position
 
-        val topPlayers = playerRankings
-            .map(p => ((p.patch, p.position), p))
-            .groupByKey()
-            .mapValues(ps =>
-                ps.toVector.sorted(rankingOrder).take(10)
-            )
+        val keyedRankings = playerRankings.map(p =>
+            ((p.patch, p.position), p)
+        )
+        // retain 10 best locally instead of sorting total collection - only top k relevant
+        val topPlayers =
+            if (variant == "topk" || variant == "combined") {
+
+                keyedRankings
+                    .mapValues(p => Vector(p))
+                    .reduceByKey((a, b) =>
+                        (a ++ b)
+                            .sorted(rankingOrder)
+                            .take(10)
+                    )
+
+            } else {
+
+                keyedRankings
+                    .groupByKey()
+                    .mapValues(ps =>
+                        ps.toVector
+                            .sorted(rankingOrder)
+                            .take(10)
+                    )
+            }
 
 
         // Uncomment when inspecting the execution plan
-        println(topPlayers.toDebugString)
-
+        if (validate) {
+            println(topPlayers.toDebugString)
+        }
         topPlayers.collect()
         }
         finally {
             if(variant == "persistence") {
                 keyedPlayers.unpersist()
             }
+            broadcastHandle.foreach(b => b.destroy())
         }
     }
     def printResults(results: Array[((Int, Int), Vector[RoleRanking])]): Unit = {

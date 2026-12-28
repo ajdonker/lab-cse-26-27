@@ -129,6 +129,9 @@ object Main {
     val path_2026 = path_to_datasets + "2026*"
     // then main dataset should be 2025/2026 players.csv + joins on the other data 
     val path_players_2026 = path_2026 + "/players.csv"
+
+    //val path_players = path_to_datasets +
+    //"202[56]*/players.csv"
     
     val sampleFraction = 1.0  // set to 1.0 to try out on entire dataset for 2026  
 
@@ -137,6 +140,8 @@ object Main {
     val samplePath = path_to_datasets +
         s"samples/players_2026_seed${sampleSeed}_frac${sampleFraction}_v2.parquet"
 
+    // val samplePath = path_to_datasets +
+    // s"samples/players_2025_2026_seed${sampleSeed}_frac${sampleFraction}_v2.parquet"
     def main(args: Array[String]): Unit = {
         val sparkConf = new SparkConf() 
          .setAppName("Dota Analysis Project")
