@@ -29,25 +29,6 @@ object PlayerContributionJob {
         if(total == 0) None 
         else Some(individual.toDouble / total)
     }
-    def average(m: MetricAggregate): Option[Double] = {
-        if (m.count == 0)
-            None
-        else
-            Some(m.sum / m.count)
-    }
-    def toMetric(value: Option[Double]): MetricAggregate = {
-        value match {
-            case Some(v) => MetricAggregate(v, 1L)
-            case None    => MetricAggregate(0.0, 0L)
-        }
-    }
-
-    def mergeMetrics(a: MetricAggregate, b: MetricAggregate): MetricAggregate = {
-        MetricAggregate(
-            a.sum + b.sum,
-            a.count + b.count
-        )
-    }
     val rankingOrder = Ordering.by[PlayerRanking, (Double, Long)](
         p => (-p.contributionScore, p.accountId)
     )
@@ -55,154 +36,114 @@ object PlayerContributionJob {
     def contributionScore(a: ContributionAggregate): Double = {
 
         val metrics = Seq(
-            (average(a.kills),       0.15),
-            (average(a.assists),     0.20),
-            (average(a.heroDamage),  0.20),
-            (average(a.towerDamage), 0.15),
-            (average(a.heroHealing), 0.10),
-            (average(a.gold),        0.10),
-            (average(a.xp),          0.10)
+            (a.kills.average,       0.15),
+            (a.assists.average,     0.20),
+            (a.heroDamage.average,  0.20),
+            (a.towerDamage.average, 0.15),
+            (a.heroHealing.average, 0.10),
+            (a.gold.average,        0.10),
+            (a.xp.average,          0.10)
         )
 
         val validMetrics = metrics.collect {
             case (Some(value), weight) => (value, weight)
         }
 
-        val weightedSum = validMetrics
-            .map(x => x._1 * x._2)
-            .sum
+        val weightedSum =
+            validMetrics.map(x => x._1 * x._2).sum
 
-        val totalWeight = validMetrics
-            .map(x => x._2)
-            .sum
+        val totalWeight =
+            validMetrics.map(x => x._2).sum
 
-        5.0 * weightedSum / totalWeight
+        if (totalWeight == 0.0) Double.NaN
+        else 5.0 * weightedSum / totalWeight
     }
 
-    def run(players: RDD[PlayerRecord]): Array[((Int, Int), Vector[PlayerRanking])] = {
+   def run(players: RDD[PlayerRecord]): Array[((Int, Int), Vector[PlayerRanking])] = {
 
-        val keyedPlayers = players.map { p => 
-            ((p.matchId,p.teamNumber),p)    
+        // STEP 1: Key by team
+
+        val keyedPlayers = players.map(p =>
+            ((p.matchId, p.teamNumber), p)
+        )
+
+        // STEP 2: Aggregate team totals
+
+        val teamTotals = keyedPlayers
+            .mapValues(TeamTotals.fromPlayer)
+            .reduceByKey((a, b) => a.merge(b))
+            .filter(x => x._2.playerCount == 5)
+
+        // STEP 3: Join
+
+        val joinedPlayers = keyedPlayers.join(teamTotals)
+
+        // STEP 4: Calculate individual contributions
+
+        val playerContributions = joinedPlayers.map {
+
+            case (_, (p, t)) =>
+
+                PlayerContribution(
+                    p.matchId,
+                    p.accountId,
+                    p.teamNumber,
+                    p.heroId,
+                    p.patch,
+                    p.laneRole,
+                    share(p.kills, t.kills),
+                    share(p.deaths, t.deaths),
+                    share(p.assists, t.assists),
+                    share(p.heroDamage, t.heroDamage),
+                    share(p.towerDamage, t.towerDamage),
+                    share(p.heroHealing, t.heroHealing),
+                    share(p.totalGold, t.totalGold),
+                    share(p.totalXp, t.totalXp),
+                    p.win
+                )
         }
-        // type is RDD[((Long, Int), PlayerRecord)]
 
-        val teamTotals = keyedPlayers.mapValues(p =>
-            TeamTotals(
-                1,
-                p.kills,
-                p.deaths,
-                p.assists,
-                p.heroDamage,
-                p.towerDamage,
-                p.heroHealing,
-                p.totalGold,
-                p.totalXp
-            )).reduceByKey((a,b) => //combine the 5 totals per matchId and team into total stats
-                TeamTotals(
-                a.playerCount + b.playerCount,
-                a.kills + b.kills,
-                a.deaths + b.deaths,
-                a.assists + b.assists,
-                a.heroDamage + b.heroDamage,
-                a.towerDamage + b.towerDamage,
-                a.heroHealing + b.heroHealing,
-                a.totalGold + b.totalGold,
-                a.totalXp + b.totalXp
+        // STEP 5: Aggregate contributions per player
+
+        val aggregatedPlayers = playerContributions
+            .filter(p =>
+                p.accountId.exists(_ > 0) &&
+                p.laneRole.exists(r => r >= 1 && r <= 4)
+            )
+            .map(p => (
+                (p.accountId.get, p.patch, p.laneRole.get),
+                ContributionAggregate.fromContribution(p)
             ))
-            
-        val joinedPlayers = keyedPlayers.join(teamTotals.filter(
-            (x => x._2.playerCount == 5)
-        ))
+            .reduceByKey((a, b) => a.merge(b))
 
-        // players A,B,C,D,E stats -> teamTotals 
+        // STEP 6: Calculate rankings
 
-        val playerContributions = joinedPlayers.map(x => {
-            val p = x._2._1
-            val t = x._2._2
+        val playerRankings = aggregatedPlayers
+            .filter(x => x._2.matchCount >= 5)
+            .map {
 
-            PlayerContribution(
-                p.matchId, 
-                p.accountId, 
-                p.teamNumber,
-                p.heroId, 
-                p.patch,
-                p.laneRole,
-                share(p.kills, t.kills),
-                share(p.deaths, t.deaths),
-                share(p.assists, t.assists),
-                share(p.heroDamage, t.heroDamage),
-                share(p.towerDamage, t.towerDamage),
-                share(p.heroHealing, t.heroHealing),
-                share(p.totalGold, t.totalGold),
-                share(p.totalXp, t.totalXp),
-                p.win
-            )
-        })
-        val keyedContributions = playerContributions
-        .filter(p =>
-            p.accountId.exists(_ > 0) &&
-            p.laneRole.exists(r => r >= 1 && r <= 4)
-        )
-        .map(p => (
-            (p.accountId.get, p.patch, p.laneRole.get),
-            ContributionAggregate(
-                1L,
-                p.win.toLong,
-                toMetric(p.killShare),
-                toMetric(p.deathShare),
-                toMetric(p.assistShare),
-                toMetric(p.heroDamageShare),
-                toMetric(p.towerDamageShare),
-                toMetric(p.heroHealingShare),
-                toMetric(p.goldShare),
-                toMetric(p.xpShare)
-            )
-        ))
-        // aggregates per accountId, patch and role merged metrics 
-        val aggregatedPlayers = keyedContributions.reduceByKey((a, b) =>
-            ContributionAggregate(
-                a.matchCount + b.matchCount,
-                a.winCount + b.winCount,
-                mergeMetrics(a.kills, b.kills),
-                mergeMetrics(a.deaths, b.deaths),
-                mergeMetrics(a.assists, b.assists),
-                mergeMetrics(a.heroDamage, b.heroDamage),
-                mergeMetrics(a.towerDamage, b.towerDamage),
-                mergeMetrics(a.heroHealing, b.heroHealing),
-                mergeMetrics(a.gold, b.gold),
-                mergeMetrics(a.xp, b.xp)
-            )
-        )
-        val eligiblePlayers = aggregatedPlayers.filter(x =>
-            x._2.matchCount >= 5
-        )
+                case ((accountId, patch, role), a) =>
 
-        val playerRankings = eligiblePlayers.map(x => {
-            val key = x._1
-            val v = x._2 
+                    PlayerRanking(
+                        accountId,
+                        patch,
+                        role,
+                        a.matchCount,
+                        a.winCount.toDouble / a.matchCount,
+                        contributionScore(a)
+                    )
+            }
+            .filter(p => p.contributionScore.isFinite)
 
-            PlayerRanking(
-                key._1, 
-                key._2, 
-                key._3, 
-                v.matchCount,
-                v.winCount.toDouble / v.matchCount,
-                contributionScore(v)
-            )
-        }).filter(p => 
-            java.lang.Double.isFinite(p.contributionScore))
+        // STEP 7: Top 10 per patch and role
 
         val topPlayers = playerRankings
             .map(p => ((p.patch, p.laneRole), p))
             .groupByKey()
             .mapValues(ps =>
                 ps.toVector.sorted(rankingOrder).take(10)
-        )
+            )
 
-        val results = topPlayers.collect()
-
-        return results
-
-        // 7.35s baseline on sample
+        topPlayers.collect()
     }
 }

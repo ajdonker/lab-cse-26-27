@@ -4,36 +4,10 @@ import org.apache.spark.broadcast.Broadcast
 import org.apache.spark.storage.StorageLevel
 import org.apache.spark.HashPartitioner
 import org.apache.spark.rdd.RDD
+import project.Mergeable
+import RoleAwarePlayerContribution._
 
 object RoleAwarePlayerContributionJob {
-
-    case class RoleTeamTotals (
-        playerCount: Long, 
-        gold: Long, 
-        xp: Long, 
-        metrics: Vector[Option[Double]]
-    )
-
-    case class PositionedPlayer (
-        player: PlayerRecord, 
-        position: Int, 
-        shares: Vector[Option[Double]]
-    )
-
-    case class RoleAggregate (
-        matchCount: Long, 
-        winCount: Long, 
-        metrics: Vector[MetricAggregate]
-    )
-
-    case class RoleRanking (
-        accountId: Long, 
-        patch: Int, 
-        position: Int, 
-        matchCount: Long, 
-        winrate: Double, 
-        contributionScore: Double
-    )
 
     val roleWeights = Map(
         1 -> Vector(0.25, 0.10, 0.30, 0.25, 0.00, 0.05, 0.05, 0.00),
@@ -55,52 +29,6 @@ object RoleAwarePlayerContributionJob {
         Ordering.by[RoleRanking, (Double, Long)](
             p => (-p.contributionScore, p.accountId)
         )
-
-    def validMetric(value: Option[Double]): Option[Double] = 
-        value.filter(v => v.isFinite && v >= 0.0)
-
-    def playerMetrics(p: PlayerRecord): Vector[Option[Double]] = {
-
-        val vision = for {
-            observers <- validMetric(p.observerWards)
-            sentries <- validMetric(p.sentryWards)
-        } yield observers + sentries
-
-        Vector(
-            Some(p.kills.toDouble),
-            Some(p.assists.toDouble),
-            Some(p.heroDamage.toDouble),
-            Some(p.towerDamage.toDouble),
-            Some(p.heroHealing.toDouble),
-            vision,
-            validMetric(p.stuns),
-            validMetric(p.campsStacked)
-        )
-    }
-
-    def toTeamTotals(p: PlayerRecord): RoleTeamTotals = {
-        RoleTeamTotals(
-            1L,
-            p.totalGold,
-            p.totalXp,
-            playerMetrics(p)
-        )
-    }
-
-    def mergeTeamTotals(a: RoleTeamTotals, b: RoleTeamTotals): RoleTeamTotals = {
-
-        val mergedMetrics = a.metrics.zip(b.metrics).map {
-            case (Some(x), Some(y)) => Some(x + y)
-            case _ => None
-        }
-
-        RoleTeamTotals(
-            a.playerCount + b.playerCount,
-            a.gold + b.gold,
-            a.xp + b.xp,
-            mergedMetrics
-        )
-    }
 
     def contributionShares(p: PlayerRecord,totals: RoleTeamTotals): Vector[Option[Double]] = {
 
@@ -134,12 +62,10 @@ object RoleAwarePlayerContributionJob {
         }
 
         val totals = team
-            .map(p => toTeamTotals(p))
-            .reduce((a, b) => mergeTeamTotals(a, b))
+            .map(RoleTeamTotals.fromPlayer)
+            .reduce((a, b) => a.merge(b))
 
-        val rows = team.map(p => (p, totals))
-
-        estimatePositions(rows)
+        estimatePositions(team.map(p => (p, totals)))
     }
 
     def estimatePositions(rows: Vector[(PlayerRecord, RoleTeamTotals)]): Vector[PositionedPlayer] = {
@@ -193,73 +119,24 @@ object RoleAwarePlayerContributionJob {
         }
     }
 
-    def toAggregate(p: PositionedPlayer): RoleAggregate = {
-
-        val metrics = p.shares.map {
-
-            case Some(value) =>
-                MetricAggregate(value, 1L)
-
-            case None =>
-                MetricAggregate(0.0, 0L)
-        }
-
-        RoleAggregate(
-            1L,
-            p.player.win.toLong,
-            metrics
-        )
-    }
-
-    def mergeAggregates(
-        a: RoleAggregate,
-        b: RoleAggregate
-    ): RoleAggregate = {
-
-        val mergedMetrics = a.metrics.zip(b.metrics).map {
-            case (x, y) =>
-
-                MetricAggregate(
-                    x.sum + y.sum,
-                    x.count + y.count
-                )
-        }
-
-        RoleAggregate(
-            a.matchCount + b.matchCount,
-            a.winCount + b.winCount,
-            mergedMetrics
-        )
-    }
-    def calculatePCS(
-        aggregate: RoleAggregate,
-        position: Int
-    ): Double = {
-
-        val weights = roleWeights(position)
+    def calculatePCS(aggregate: RoleAggregate,position: Int): Double = {
 
         val validMetrics = aggregate.metrics
-            .zip(weights)
-            .filter {
-                case (metric, weight) =>
-                    metric.count > 0 && weight > 0.0
+            .map(_.average)
+            .zip(roleWeights(position))
+            .collect {
+                case (Some(value), weight) if weight > 0.0 =>
+                    (value, weight)
             }
 
-        val weightedSum = validMetrics.map {
-            case (metric, weight) =>
+        val weightedSum =
+            validMetrics.map(x => x._1 * x._2).sum
 
-                val average = metric.sum / metric.count
+        val totalWeight =
+            validMetrics.map(_._2).sum
 
-                weight * average
-        }.sum
-
-        val totalWeight = validMetrics.map(x => x._2).sum
-
-        if (totalWeight == 0.0) {
-            Double.NaN
-        } else {
-            5.0 * weightedSum / totalWeight
-        }
+        if (totalWeight == 0.0) Double.NaN
+        else 5.0 * weightedSum / totalWeight
     }
 
     def run(
@@ -312,24 +189,21 @@ object RoleAwarePlayerContributionJob {
 
             } else {
 
-                val partialTotals = keyedPlayers.mapValues(p =>
-                    toTeamTotals(p)
-                )
+                val partialTotals = keyedPlayers.mapValues(RoleTeamTotals.fromPlayer)
 
                 val teamTotals = (
                     if (variant == "partitioned") {
 
                         partialTotals.reduceByKey(
                             partitioner,
-                            (a, b) => mergeTeamTotals(a, b)
+                            (a, b) => a.merge(b)
                         )
 
                     } else {
 
                         partialTotals.reduceByKey(
-                            (a, b) => mergeTeamTotals(a, b)
+                            (a, b) => a.merge(b)
                         )
-
                     }
                 ).filter(x => x._2.playerCount == 5)
 
@@ -413,21 +287,16 @@ object RoleAwarePlayerContributionJob {
         // STEP 5: Aggregate by account, patch and position
 
         val aggregatedPlayers = positionedPlayers
-
-            .filter(p =>
-                p.player.accountId.exists(id => id > 0)
-            )
-
+            .filter(p => p.player.accountId.exists(_ > 0))
             .map(p => (
                 (
                     p.player.accountId.get,
                     p.player.patch,
                     p.position
                 ),
-                toAggregate(p)
+                RoleAggregate.fromPositionedPlayer(p)
             ))
-
-            .reduceByKey((a, b) => mergeAggregates(a, b))
+            .reduceByKey((a, b) => a.merge(b))
 
 
         // STEP 6: Require at least minMatches classified matches

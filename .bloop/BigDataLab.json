@@ -694,22 +694,6 @@
                     ]
                 },
                 {
-                    "organization": "org.codehaus.janino",
-                    "name": "janino",
-                    "version": "3.1.9",
-                    "artifacts": [
-                        {
-                            "name": "janino",
-                            "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.codehaus.janino/janino/3.1.9/70b2ece7fba706ddf8b0d591511a752b72149d7c/janino-3.1.9-sources.jar"
-                        },
-                        {
-                            "name": "janino",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.codehaus.janino/janino/3.1.9/536fb0c44627faae32ca7a8a24734f4aab38c878/janino-3.1.9.jar"
-                        }
-                    ]
-                },
-                {
                     "organization": "org.json4s",
                     "name": "json4s-scalap_2.13",
                     "version": "4.0.7",
@@ -722,6 +706,22 @@
                             "name": "json4s-scalap_2.13",
                             "classifier": "sources",
                             "path": "/root/.gradle/caches/modules-2/files-2.1/org.json4s/json4s-scalap_2.13/4.0.7/5d2e32582c32436ac743dabc4e9b81765585a905/json4s-scalap_2.13-4.0.7-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.codehaus.janino",
+                    "name": "janino",
+                    "version": "3.1.9",
+                    "artifacts": [
+                        {
+                            "name": "janino",
+                            "classifier": "sources",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.codehaus.janino/janino/3.1.9/70b2ece7fba706ddf8b0d591511a752b72149d7c/janino-3.1.9-sources.jar"
+                        },
+                        {
+                            "name": "janino",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.codehaus.janino/janino/3.1.9/536fb0c44627faae32ca7a8a24734f4aab38c878/janino-3.1.9.jar"
                         }
                     ]
                 },
@@ -854,22 +854,6 @@
                     ]
                 },
                 {
-                    "organization": "org.osgi",
-                    "name": "org.osgi.annotation.bundle",
-                    "version": "2.0.0",
-                    "artifacts": [
-                        {
-                            "name": "org.osgi.annotation.bundle",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.osgi/org.osgi.annotation.bundle/2.0.0/f5c2cd6e670c3c5d440d3003efd5ef2ead5c68eb/org.osgi.annotation.bundle-2.0.0.jar"
-                        },
-                        {
-                            "name": "org.osgi.annotation.bundle",
-                            "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.osgi/org.osgi.annotation.bundle/2.0.0/833f1460ce117037e9239eaf6a352eef5abf36f6/org.osgi.annotation.bundle-2.0.0-sources.jar"
-                        }
-                    ]
-                },
-                {
                     "organization": "org.glassfish.jersey.core",
                     "name": "jersey-server",
                     "version": "3.1.11",
@@ -882,6 +866,22 @@
                             "name": "jersey-server",
                             "classifier": "sources",
                             "path": "/root/.gradle/caches/modules-2/files-2.1/org.glassfish.jersey.core/jersey-server/3.1.11/7318ade382ac01e47bd2f67f46c88f8df982fd54/jersey-server-3.1.11-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.osgi",
+                    "name": "org.osgi.annotation.bundle",
+                    "version": "2.0.0",
+                    "artifacts": [
+                        {
+                            "name": "org.osgi.annotation.bundle",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.osgi/org.osgi.annotation.bundle/2.0.0/f5c2cd6e670c3c5d440d3003efd5ef2ead5c68eb/org.osgi.annotation.bundle-2.0.0.jar"
+                        },
+                        {
+                            "name": "org.osgi.annotation.bundle",
+                            "classifier": "sources",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.osgi/org.osgi.annotation.bundle/2.0.0/833f1460ce117037e9239eaf6a352eef5abf36f6/org.osgi.annotation.bundle-2.0.0-sources.jar"
                         }
                     ]
                 },
@@ -966,22 +966,6 @@
                     ]
                 },
                 {
-                    "organization": "io.netty",
-                    "name": "netty-transport-native-kqueue",
-                    "version": "4.2.13.Final",
-                    "artifacts": [
-                        {
-                            "name": "netty-transport-native-kqueue",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-kqueue/4.2.13.Final/67b47e1512ce10f339dfcd81c3769cbc1f732d9a/netty-transport-native-kqueue-4.2.13.Final-osx-aarch_64.jar"
-                        },
-                        {
-                            "name": "netty-transport-native-kqueue",
-                            "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-kqueue/4.2.13.Final/15ad13bc7130d0b475555e552ff74db3908dec40/netty-transport-native-kqueue-4.2.13.Final-sources.jar"
-                        }
-                    ]
-                },
-                {
                     "organization": "org.apache.commons",
                     "name": "commons-compress",
                     "version": "1.28.0",
@@ -994,6 +978,22 @@
                         {
                             "name": "commons-compress",
                             "path": "/root/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.28.0/e482f2c7a88dac3c497e96aa420b6a769f59c8d7/commons-compress-1.28.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "io.netty",
+                    "name": "netty-transport-native-kqueue",
+                    "version": "4.2.13.Final",
+                    "artifacts": [
+                        {
+                            "name": "netty-transport-native-kqueue",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-kqueue/4.2.13.Final/67b47e1512ce10f339dfcd81c3769cbc1f732d9a/netty-transport-native-kqueue-4.2.13.Final-osx-aarch_64.jar"
+                        },
+                        {
+                            "name": "netty-transport-native-kqueue",
+                            "classifier": "sources",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-kqueue/4.2.13.Final/15ad13bc7130d0b475555e552ff74db3908dec40/netty-transport-native-kqueue-4.2.13.Final-sources.jar"
                         }
                     ]
                 },
@@ -1142,22 +1142,6 @@
                     ]
                 },
                 {
-                    "organization": "io.netty",
-                    "name": "netty-codec-dns",
-                    "version": "4.2.13.Final",
-                    "artifacts": [
-                        {
-                            "name": "netty-codec-dns",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-dns/4.2.13.Final/56b382fec4774601c57e579bc1db9ba83e72669e/netty-codec-dns-4.2.13.Final.jar"
-                        },
-                        {
-                            "name": "netty-codec-dns",
-                            "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-dns/4.2.13.Final/c851671ecd2d5dddbce238b4ccb556354fe2c6a6/netty-codec-dns-4.2.13.Final-sources.jar"
-                        }
-                    ]
-                },
-                {
                     "organization": "javax.transaction",
                     "name": "jta",
                     "version": "1.1",
@@ -1170,6 +1154,22 @@
                         {
                             "name": "jta",
                             "path": "/root/.gradle/caches/modules-2/files-2.1/javax.transaction/jta/1.1/2ca09f0b36ca7d71b762e14ea2ff09d5eac57558/jta-1.1.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "io.netty",
+                    "name": "netty-codec-dns",
+                    "version": "4.2.13.Final",
+                    "artifacts": [
+                        {
+                            "name": "netty-codec-dns",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-dns/4.2.13.Final/56b382fec4774601c57e579bc1db9ba83e72669e/netty-codec-dns-4.2.13.Final.jar"
+                        },
+                        {
+                            "name": "netty-codec-dns",
+                            "classifier": "sources",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-dns/4.2.13.Final/c851671ecd2d5dddbce238b4ccb556354fe2c6a6/netty-codec-dns-4.2.13.Final-sources.jar"
                         }
                     ]
                 },
@@ -1649,22 +1649,6 @@
                     ]
                 },
                 {
-                    "organization": "io.netty",
-                    "name": "netty-transport-native-epoll",
-                    "version": "4.2.13.Final",
-                    "artifacts": [
-                        {
-                            "name": "netty-transport-native-epoll",
-                            "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.2.13.Final/89d314d3391e50728e28af0d0a98bfc20934bff4/netty-transport-native-epoll-4.2.13.Final-sources.jar"
-                        },
-                        {
-                            "name": "netty-transport-native-epoll",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.2.13.Final/c70d4ce6fb2feac68d3c9c3d72e44eb362cc6c80/netty-transport-native-epoll-4.2.13.Final-linux-x86_64.jar"
-                        }
-                    ]
-                },
-                {
                     "organization": "org.apache.datasketches",
                     "name": "datasketches-memory",
                     "version": "3.0.2",
@@ -1677,6 +1661,22 @@
                             "name": "datasketches-memory",
                             "classifier": "sources",
                             "path": "/root/.gradle/caches/modules-2/files-2.1/org.apache.datasketches/datasketches-memory/3.0.2/a457ad97cbf39d12617dfffeb394513f52e5f7e8/datasketches-memory-3.0.2-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "io.netty",
+                    "name": "netty-transport-native-epoll",
+                    "version": "4.2.13.Final",
+                    "artifacts": [
+                        {
+                            "name": "netty-transport-native-epoll",
+                            "classifier": "sources",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.2.13.Final/89d314d3391e50728e28af0d0a98bfc20934bff4/netty-transport-native-epoll-4.2.13.Final-sources.jar"
+                        },
+                        {
+                            "name": "netty-transport-native-epoll",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.2.13.Final/c70d4ce6fb2feac68d3c9c3d72e44eb362cc6c80/netty-transport-native-epoll-4.2.13.Final-linux-x86_64.jar"
                         }
                     ]
                 },
@@ -1745,38 +1745,6 @@
                     ]
                 },
                 {
-                    "organization": "org.javassist",
-                    "name": "javassist",
-                    "version": "3.30.2-GA",
-                    "artifacts": [
-                        {
-                            "name": "javassist",
-                            "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.javassist/javassist/3.30.2-GA/9fc7ae60f31ef365b07093ba39ab798ded4cd115/javassist-3.30.2-GA-sources.jar"
-                        },
-                        {
-                            "name": "javassist",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.javassist/javassist/3.30.2-GA/284580b5e42dfa1b8267058566435d9e93fae7f7/javassist-3.30.2-GA.jar"
-                        }
-                    ]
-                },
-                {
-                    "organization": "org.antlr",
-                    "name": "antlr4-runtime",
-                    "version": "4.13.1",
-                    "artifacts": [
-                        {
-                            "name": "antlr4-runtime",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-runtime/4.13.1/17125bae1d965624e265ef49552f6465a2bfa307/antlr4-runtime-4.13.1.jar"
-                        },
-                        {
-                            "name": "antlr4-runtime",
-                            "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-runtime/4.13.1/1d0a37eb12837d7c64123abc8e99e3bc8d7cfa8e/antlr4-runtime-4.13.1-sources.jar"
-                        }
-                    ]
-                },
-                {
                     "organization": "org.apiguardian",
                     "name": "apiguardian-api",
                     "version": "1.0.0",
@@ -1805,6 +1773,38 @@
                             "name": "javolution",
                             "classifier": "sources",
                             "path": "/root/.gradle/caches/modules-2/files-2.1/javolution/javolution/5.5.1/aa34cc1954bd712fae27743a2b4b70c01c0fb0f5/javolution-5.5.1-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.javassist",
+                    "name": "javassist",
+                    "version": "3.30.2-GA",
+                    "artifacts": [
+                        {
+                            "name": "javassist",
+                            "classifier": "sources",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.javassist/javassist/3.30.2-GA/9fc7ae60f31ef365b07093ba39ab798ded4cd115/javassist-3.30.2-GA-sources.jar"
+                        },
+                        {
+                            "name": "javassist",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.javassist/javassist/3.30.2-GA/284580b5e42dfa1b8267058566435d9e93fae7f7/javassist-3.30.2-GA.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.antlr",
+                    "name": "antlr4-runtime",
+                    "version": "4.13.1",
+                    "artifacts": [
+                        {
+                            "name": "antlr4-runtime",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-runtime/4.13.1/17125bae1d965624e265ef49552f6465a2bfa307/antlr4-runtime-4.13.1.jar"
+                        },
+                        {
+                            "name": "antlr4-runtime",
+                            "classifier": "sources",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-runtime/4.13.1/1d0a37eb12837d7c64123abc8e99e3bc8d7cfa8e/antlr4-runtime-4.13.1-sources.jar"
                         }
                     ]
                 },
@@ -1857,22 +1857,6 @@
                     ]
                 },
                 {
-                    "organization": "com.google.protobuf",
-                    "name": "protobuf-java",
-                    "version": "4.33.5",
-                    "artifacts": [
-                        {
-                            "name": "protobuf-java",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/com.google.protobuf/protobuf-java/4.33.5/ec5069e07936941fa67ab8f78242fb91262c3dd9/protobuf-java-4.33.5.jar"
-                        },
-                        {
-                            "name": "protobuf-java",
-                            "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/com.google.protobuf/protobuf-java/4.33.5/2540ea1fff6bdef7411fe8242251b3192f3f7927/protobuf-java-4.33.5-sources.jar"
-                        }
-                    ]
-                },
-                {
                     "organization": "org.javassist",
                     "name": "javassist",
                     "version": "3.28.0-GA",
@@ -1885,6 +1869,22 @@
                             "name": "javassist",
                             "classifier": "sources",
                             "path": "/root/.gradle/caches/modules-2/files-2.1/org.javassist/javassist/3.28.0-GA/4e112a71eca1bebcadd85c5a07a9a26265eb12f4/javassist-3.28.0-GA-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "com.google.protobuf",
+                    "name": "protobuf-java",
+                    "version": "4.33.5",
+                    "artifacts": [
+                        {
+                            "name": "protobuf-java",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/com.google.protobuf/protobuf-java/4.33.5/ec5069e07936941fa67ab8f78242fb91262c3dd9/protobuf-java-4.33.5.jar"
+                        },
+                        {
+                            "name": "protobuf-java",
+                            "classifier": "sources",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/com.google.protobuf/protobuf-java/4.33.5/2540ea1fff6bdef7411fe8242251b3192f3f7927/protobuf-java-4.33.5-sources.jar"
                         }
                     ]
                 },
@@ -1996,6 +1996,22 @@
                     ]
                 },
                 {
+                    "organization": "jakarta.inject",
+                    "name": "jakarta.inject-api",
+                    "version": "2.0.1",
+                    "artifacts": [
+                        {
+                            "name": "jakarta.inject-api",
+                            "classifier": "sources",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/jakarta.inject/jakarta.inject-api/2.0.1/569d6c5f18d6ff83c82152d1870cf0faf830c594/jakarta.inject-api-2.0.1-sources.jar"
+                        },
+                        {
+                            "name": "jakarta.inject-api",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/jakarta.inject/jakarta.inject-api/2.0.1/4c28afe1991a941d7702fe1362c365f0a8641d1e/jakarta.inject-api-2.0.1.jar"
+                        }
+                    ]
+                },
+                {
                     "organization": "org.apache.arrow",
                     "name": "arrow-compression",
                     "version": "19.0.0",
@@ -2008,38 +2024,6 @@
                         {
                             "name": "arrow-compression",
                             "path": "/root/.gradle/caches/modules-2/files-2.1/org.apache.arrow/arrow-compression/19.0.0/cc48d7b8738d9feee32c65059c7b6df724a87e7c/arrow-compression-19.0.0.jar"
-                        }
-                    ]
-                },
-                {
-                    "organization": "org.xmlresolver",
-                    "name": "xmlresolver",
-                    "version": "5.2.2",
-                    "artifacts": [
-                        {
-                            "name": "xmlresolver",
-                            "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.xmlresolver/xmlresolver/5.2.2/b2f6ed99ed7e38f9cf519546e537c5f7f23db1f6/xmlresolver-5.2.2-sources.jar"
-                        },
-                        {
-                            "name": "xmlresolver",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.xmlresolver/xmlresolver/5.2.2/5624ede8b8e374979194acaae9f34cff23b62b3e/xmlresolver-5.2.2-data.jar"
-                        }
-                    ]
-                },
-                {
-                    "organization": "org.glassfish.hk2.external",
-                    "name": "aopalliance-repackaged",
-                    "version": "3.0.6",
-                    "artifacts": [
-                        {
-                            "name": "aopalliance-repackaged",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.glassfish.hk2.external/aopalliance-repackaged/3.0.6/e3c3f17b649c97155640616026bd32b1043b3c1d/aopalliance-repackaged-3.0.6.jar"
-                        },
-                        {
-                            "name": "aopalliance-repackaged",
-                            "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.glassfish.hk2.external/aopalliance-repackaged/3.0.6/12f362bfcfb5486fbe7b470642b55de508c655e8/aopalliance-repackaged-3.0.6-sources.jar"
                         }
                     ]
                 },
@@ -2060,34 +2044,34 @@
                     ]
                 },
                 {
-                    "organization": "jakarta.inject",
-                    "name": "jakarta.inject-api",
-                    "version": "2.0.1",
+                    "organization": "org.glassfish.hk2.external",
+                    "name": "aopalliance-repackaged",
+                    "version": "3.0.6",
                     "artifacts": [
                         {
-                            "name": "jakarta.inject-api",
-                            "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/jakarta.inject/jakarta.inject-api/2.0.1/569d6c5f18d6ff83c82152d1870cf0faf830c594/jakarta.inject-api-2.0.1-sources.jar"
+                            "name": "aopalliance-repackaged",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.glassfish.hk2.external/aopalliance-repackaged/3.0.6/e3c3f17b649c97155640616026bd32b1043b3c1d/aopalliance-repackaged-3.0.6.jar"
                         },
                         {
-                            "name": "jakarta.inject-api",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/jakarta.inject/jakarta.inject-api/2.0.1/4c28afe1991a941d7702fe1362c365f0a8641d1e/jakarta.inject-api-2.0.1.jar"
+                            "name": "aopalliance-repackaged",
+                            "classifier": "sources",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.glassfish.hk2.external/aopalliance-repackaged/3.0.6/12f362bfcfb5486fbe7b470642b55de508c655e8/aopalliance-repackaged-3.0.6-sources.jar"
                         }
                     ]
                 },
                 {
-                    "organization": "org.apache.commons",
-                    "name": "commons-collections4",
-                    "version": "4.5.0",
+                    "organization": "org.xmlresolver",
+                    "name": "xmlresolver",
+                    "version": "5.2.2",
                     "artifacts": [
                         {
-                            "name": "commons-collections4",
+                            "name": "xmlresolver",
                             "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-collections4/4.5.0/cd8129982bd27070d10a9a37b616468ada48e9b8/commons-collections4-4.5.0-sources.jar"
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.xmlresolver/xmlresolver/5.2.2/b2f6ed99ed7e38f9cf519546e537c5f7f23db1f6/xmlresolver-5.2.2-sources.jar"
                         },
                         {
-                            "name": "commons-collections4",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-collections4/4.5.0/e5cf89f0c6e132fc970bd9a465fdcb8dbe94f75a/commons-collections4-4.5.0.jar"
+                            "name": "xmlresolver",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.xmlresolver/xmlresolver/5.2.2/5624ede8b8e374979194acaae9f34cff23b62b3e/xmlresolver-5.2.2-data.jar"
                         }
                     ]
                 },
@@ -2104,6 +2088,22 @@
                         {
                             "name": "javax.servlet-api",
                             "path": "/root/.gradle/caches/modules-2/files-2.1/javax.servlet/javax.servlet-api/4.0.1/a27082684a2ff0bf397666c3943496c44541d1ca/javax.servlet-api-4.0.1.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.apache.commons",
+                    "name": "commons-collections4",
+                    "version": "4.5.0",
+                    "artifacts": [
+                        {
+                            "name": "commons-collections4",
+                            "classifier": "sources",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-collections4/4.5.0/cd8129982bd27070d10a9a37b616468ada48e9b8/commons-collections4-4.5.0-sources.jar"
+                        },
+                        {
+                            "name": "commons-collections4",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-collections4/4.5.0/e5cf89f0c6e132fc970bd9a465fdcb8dbe94f75a/commons-collections4-4.5.0.jar"
                         }
                     ]
                 },
@@ -2466,6 +2466,17 @@
                     ]
                 },
                 {
+                    "organization": "org.apache.derby",
+                    "name": "derbyshared",
+                    "version": "10.16.1.1",
+                    "artifacts": [
+                        {
+                            "name": "derbyshared",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.apache.derby/derbyshared/10.16.1.1/77a3ec6b9791c7c29c76148c5d56fc1f3f12d638/derbyshared-10.16.1.1.jar"
+                        }
+                    ]
+                },
+                {
                     "organization": "com.twitter",
                     "name": "chill-java",
                     "version": "0.10.0",
@@ -2478,17 +2489,6 @@
                             "name": "chill-java",
                             "classifier": "sources",
                             "path": "/root/.gradle/caches/modules-2/files-2.1/com.twitter/chill-java/0.10.0/21040b020816ca7cd37179f59467ffe78ff03d8d/chill-java-0.10.0-sources.jar"
-                        }
-                    ]
-                },
-                {
-                    "organization": "org.apache.derby",
-                    "name": "derbyshared",
-                    "version": "10.16.1.1",
-                    "artifacts": [
-                        {
-                            "name": "derbyshared",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.apache.derby/derbyshared/10.16.1.1/77a3ec6b9791c7c29c76148c5d56fc1f3f12d638/derbyshared-10.16.1.1.jar"
                         }
                     ]
                 },
@@ -2606,17 +2606,17 @@
                 },
                 {
                     "organization": "io.netty",
-                    "name": "netty-codec-base",
+                    "name": "netty-transport-native-kqueue",
                     "version": "4.2.13.Final",
                     "artifacts": [
                         {
-                            "name": "netty-codec-base",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-base/4.2.13.Final/a4476639056149914d7a145ce0bb9f86bb7e3f49/netty-codec-base-4.2.13.Final.jar"
+                            "name": "netty-transport-native-kqueue",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-kqueue/4.2.13.Final/edb4a850bd7212d3a228b1f4cd7e2d2babdd146b/netty-transport-native-kqueue-4.2.13.Final-osx-x86_64.jar"
                         },
                         {
-                            "name": "netty-codec-base",
+                            "name": "netty-transport-native-kqueue",
                             "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-base/4.2.13.Final/b3447ac815d54e7540e7a9f5ca331e696d643c47/netty-codec-base-4.2.13.Final-sources.jar"
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-kqueue/4.2.13.Final/15ad13bc7130d0b475555e552ff74db3908dec40/netty-transport-native-kqueue-4.2.13.Final-sources.jar"
                         }
                     ]
                 },
@@ -2638,17 +2638,17 @@
                 },
                 {
                     "organization": "io.netty",
-                    "name": "netty-transport-native-kqueue",
+                    "name": "netty-codec-base",
                     "version": "4.2.13.Final",
                     "artifacts": [
                         {
-                            "name": "netty-transport-native-kqueue",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-kqueue/4.2.13.Final/edb4a850bd7212d3a228b1f4cd7e2d2babdd146b/netty-transport-native-kqueue-4.2.13.Final-osx-x86_64.jar"
+                            "name": "netty-codec-base",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-base/4.2.13.Final/a4476639056149914d7a145ce0bb9f86bb7e3f49/netty-codec-base-4.2.13.Final.jar"
                         },
                         {
-                            "name": "netty-transport-native-kqueue",
+                            "name": "netty-codec-base",
                             "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-kqueue/4.2.13.Final/15ad13bc7130d0b475555e552ff74db3908dec40/netty-transport-native-kqueue-4.2.13.Final-sources.jar"
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-base/4.2.13.Final/b3447ac815d54e7540e7a9f5ca331e696d643c47/netty-codec-base-4.2.13.Final-sources.jar"
                         }
                     ]
                 },
@@ -3166,18 +3166,18 @@
                     ]
                 },
                 {
-                    "organization": "io.dropwizard.metrics",
-                    "name": "metrics-jvm",
-                    "version": "4.2.37",
+                    "organization": "org.xerial.snappy",
+                    "name": "snappy-java",
+                    "version": "1.1.10.8",
                     "artifacts": [
                         {
-                            "name": "metrics-jvm",
+                            "name": "snappy-java",
                             "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.dropwizard.metrics/metrics-jvm/4.2.37/9c3cb7cfee439ec9b6d1e82ea9d21de09dcd305/metrics-jvm-4.2.37-sources.jar"
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.xerial.snappy/snappy-java/1.1.10.8/f73c3db99208f44c59a5059b01749c0228e946d0/snappy-java-1.1.10.8-sources.jar"
                         },
                         {
-                            "name": "metrics-jvm",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.dropwizard.metrics/metrics-jvm/4.2.37/32bf66fbf022637715f52a82ae3f8cbce13e91/metrics-jvm-4.2.37.jar"
+                            "name": "snappy-java",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.xerial.snappy/snappy-java/1.1.10.8/ccbaa2b5ea6a023a27c44daf2d6cdec0e138592d/snappy-java-1.1.10.8.jar"
                         }
                     ]
                 },
@@ -3214,22 +3214,6 @@
                     ]
                 },
                 {
-                    "organization": "com.fasterxml.jackson.datatype",
-                    "name": "jackson-datatype-jsr310",
-                    "version": "2.21.2",
-                    "artifacts": [
-                        {
-                            "name": "jackson-datatype-jsr310",
-                            "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/com.fasterxml.jackson.datatype/jackson-datatype-jsr310/2.21.2/681aefa3c46586071742f588de85ce75451fdc90/jackson-datatype-jsr310-2.21.2-sources.jar"
-                        },
-                        {
-                            "name": "jackson-datatype-jsr310",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/com.fasterxml.jackson.datatype/jackson-datatype-jsr310/2.21.2/65b0cef8d997561541b7db6bbb1f6d42913b60e0/jackson-datatype-jsr310-2.21.2.jar"
-                        }
-                    ]
-                },
-                {
                     "organization": "org.apache.curator",
                     "name": "curator-framework",
                     "version": "5.9.0",
@@ -3246,18 +3230,34 @@
                     ]
                 },
                 {
-                    "organization": "org.xerial.snappy",
-                    "name": "snappy-java",
-                    "version": "1.1.10.8",
+                    "organization": "io.dropwizard.metrics",
+                    "name": "metrics-jvm",
+                    "version": "4.2.37",
                     "artifacts": [
                         {
-                            "name": "snappy-java",
+                            "name": "metrics-jvm",
                             "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.xerial.snappy/snappy-java/1.1.10.8/f73c3db99208f44c59a5059b01749c0228e946d0/snappy-java-1.1.10.8-sources.jar"
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.dropwizard.metrics/metrics-jvm/4.2.37/9c3cb7cfee439ec9b6d1e82ea9d21de09dcd305/metrics-jvm-4.2.37-sources.jar"
                         },
                         {
-                            "name": "snappy-java",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.xerial.snappy/snappy-java/1.1.10.8/ccbaa2b5ea6a023a27c44daf2d6cdec0e138592d/snappy-java-1.1.10.8.jar"
+                            "name": "metrics-jvm",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/io.dropwizard.metrics/metrics-jvm/4.2.37/32bf66fbf022637715f52a82ae3f8cbce13e91/metrics-jvm-4.2.37.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "com.fasterxml.jackson.datatype",
+                    "name": "jackson-datatype-jsr310",
+                    "version": "2.21.2",
+                    "artifacts": [
+                        {
+                            "name": "jackson-datatype-jsr310",
+                            "classifier": "sources",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/com.fasterxml.jackson.datatype/jackson-datatype-jsr310/2.21.2/681aefa3c46586071742f588de85ce75451fdc90/jackson-datatype-jsr310-2.21.2-sources.jar"
+                        },
+                        {
+                            "name": "jackson-datatype-jsr310",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/com.fasterxml.jackson.datatype/jackson-datatype-jsr310/2.21.2/65b0cef8d997561541b7db6bbb1f6d42913b60e0/jackson-datatype-jsr310-2.21.2.jar"
                         }
                     ]
                 },
@@ -3854,22 +3854,6 @@
                     ]
                 },
                 {
-                    "organization": "org.apache.maven.doxia",
-                    "name": "doxia-module-xdoc",
-                    "version": "1.12.0",
-                    "artifacts": [
-                        {
-                            "name": "doxia-module-xdoc",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.apache.maven.doxia/doxia-module-xdoc/1.12.0/bbc6cf253fe80fa7b2765997d480e61153427ee6/doxia-module-xdoc-1.12.0.jar"
-                        },
-                        {
-                            "name": "doxia-module-xdoc",
-                            "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.apache.maven.doxia/doxia-module-xdoc/1.12.0/686f9b434e54c116c9204cfc1fcdf707b66c078a/doxia-module-xdoc-1.12.0-sources.jar"
-                        }
-                    ]
-                },
-                {
                     "organization": "io.netty",
                     "name": "netty-resolver-dns",
                     "version": "4.2.13.Final",
@@ -3902,6 +3886,22 @@
                     ]
                 },
                 {
+                    "organization": "org.apache.maven.doxia",
+                    "name": "doxia-module-xdoc",
+                    "version": "1.12.0",
+                    "artifacts": [
+                        {
+                            "name": "doxia-module-xdoc",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.apache.maven.doxia/doxia-module-xdoc/1.12.0/bbc6cf253fe80fa7b2765997d480e61153427ee6/doxia-module-xdoc-1.12.0.jar"
+                        },
+                        {
+                            "name": "doxia-module-xdoc",
+                            "classifier": "sources",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.apache.maven.doxia/doxia-module-xdoc/1.12.0/686f9b434e54c116c9204cfc1fcdf707b66c078a/doxia-module-xdoc-1.12.0-sources.jar"
+                        }
+                    ]
+                },
+                {
                     "organization": "org.apache.spark",
                     "name": "spark-catalyst_2.13",
                     "version": "4.2.0",
@@ -3918,22 +3918,6 @@
                     ]
                 },
                 {
-                    "organization": "org.apache.httpcomponents",
-                    "name": "httpclient",
-                    "version": "4.5.14",
-                    "artifacts": [
-                        {
-                            "name": "httpclient",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.14/1194890e6f56ec29177673f2f12d0b8e627dec98/httpclient-4.5.14.jar"
-                        },
-                        {
-                            "name": "httpclient",
-                            "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.14/14321a360aa0e037c56d4c820747a84954d9196e/httpclient-4.5.14-sources.jar"
-                        }
-                    ]
-                },
-                {
                     "organization": "io.github.java-diff-utils",
                     "name": "java-diff-utils",
                     "version": "4.16",
@@ -3946,6 +3930,22 @@
                         {
                             "name": "java-diff-utils",
                             "path": "/root/.gradle/caches/modules-2/files-2.1/io.github.java-diff-utils/java-diff-utils/4.16/cca1e7dc2460d0afeebc3fc4a3386eadede08c5a/java-diff-utils-4.16.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.apache.httpcomponents",
+                    "name": "httpclient",
+                    "version": "4.5.14",
+                    "artifacts": [
+                        {
+                            "name": "httpclient",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.14/1194890e6f56ec29177673f2f12d0b8e627dec98/httpclient-4.5.14.jar"
+                        },
+                        {
+                            "name": "httpclient",
+                            "classifier": "sources",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.14/14321a360aa0e037c56d4c820747a84954d9196e/httpclient-4.5.14-sources.jar"
                         }
                     ]
                 },
@@ -4302,22 +4302,6 @@
                     ]
                 },
                 {
-                    "organization": "org.datanucleus",
-                    "name": "javax.jdo",
-                    "version": "3.2.0-m3",
-                    "artifacts": [
-                        {
-                            "name": "javax.jdo",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.datanucleus/javax.jdo/3.2.0-m3/c911b22710a8f77541a966615033b4ab943fd6f3/javax.jdo-3.2.0-m3.jar"
-                        },
-                        {
-                            "name": "javax.jdo",
-                            "classifier": "sources",
-                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.datanucleus/javax.jdo/3.2.0-m3/d1317d7497ff4a19ebf87187d5e52795221dc4c5/javax.jdo-3.2.0-m3-sources.jar"
-                        }
-                    ]
-                },
-                {
                     "organization": "joda-time",
                     "name": "joda-time",
                     "version": "2.14.1",
@@ -4330,6 +4314,22 @@
                             "name": "joda-time",
                             "classifier": "sources",
                             "path": "/root/.gradle/caches/modules-2/files-2.1/joda-time/joda-time/2.14.1/2e93fb9584e26c21a88cd05268da7da236a83e6f/joda-time-2.14.1-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.datanucleus",
+                    "name": "javax.jdo",
+                    "version": "3.2.0-m3",
+                    "artifacts": [
+                        {
+                            "name": "javax.jdo",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.datanucleus/javax.jdo/3.2.0-m3/c911b22710a8f77541a966615033b4ab943fd6f3/javax.jdo-3.2.0-m3.jar"
+                        },
+                        {
+                            "name": "javax.jdo",
+                            "classifier": "sources",
+                            "path": "/root/.gradle/caches/modules-2/files-2.1/org.datanucleus/javax.jdo/3.2.0-m3/d1317d7497ff4a19ebf87187d5e52795221dc4c5/javax.jdo-3.2.0-m3-sources.jar"
                         }
                     ]
                 },

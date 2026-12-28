@@ -305,6 +305,9 @@ object Main {
                 println("Unknown input mode. Use csv, parquet or cached.")
             }
         }
+        else if (job == "4") {
+            
+        }
         else {
             println("Wrong job number")
         }
